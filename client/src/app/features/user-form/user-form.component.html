@@ -1,0 +1,60 @@
+<div class="user-form-container">
+  <h2>Add New User</h2>
+  
+  <div *ngIf="success" class="success">{{ success }}</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+  
+  <form (ngSubmit)="onSubmit()" #userForm="ngForm">
+    <div class="form-group">
+      <label for="name">Name *</label>
+      <input
+        type="text"
+        id="name"
+        name="name"
+        [(ngModel)]="user.name"
+        required
+        #name="ngModel"
+        class="form-control"
+      />
+      <div *ngIf="name.invalid && name.touched" class="validation-error">
+        Name is required
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="email">Email *</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="user.email"
+        required
+        email
+        #email="ngModel"
+        class="form-control"
+      />
+      <div *ngIf="email.invalid && email.touched" class="validation-error">
+        Please enter a valid email
+      </div>
+    </div>
+    
+    <div class="form-group">
+      <label for="age">Age</label>
+      <input
+        type="number"
+        id="age"
+        name="age"
+        [(ngModel)]="user.age"
+        min="0"
+        class="form-control"
+      />
+    </div>
+    
+    <div class="form-actions">
+      <button type="submit" [disabled]="userForm.invalid || loading" class="btn-submit">
+        {{ loading ? 'Creating...' : 'Create User' }}
+      </button>
+      <button type="button" (click)="resetForm()" class="btn-reset">Reset</button>
+    </div>
+  </form>
+</div>

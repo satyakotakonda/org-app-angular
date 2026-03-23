@@ -1,0 +1,9 @@
+<div>
+	<h2>Project Page</h2>
+	<div *ngIf="dashboardDataFromRoute">
+		<strong>Dashboard Data from Route:</strong> {{ dashboardDataFromRoute }}
+	</div>
+	<div *ngIf="dashboardData">
+		<strong>Dashboard Data from @Input():</strong> {{ dashboardData }}
+	</div>
+</div>

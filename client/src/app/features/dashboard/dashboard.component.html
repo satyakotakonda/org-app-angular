@@ -1,0 +1,23 @@
+<div class="min-h-screen flex items-center justify-center bg-gray-100 dark:bg-gray-900">
+  <div class="bg-white dark:bg-gray-800 p-8 rounded-lg shadow-md w-full max-w-2xl">
+    <div class="flex justify-end mb-4 space-x-2">
+      <select class="border rounded px-2 py-1 dark:bg-gray-700 dark:text-white" [value]="lang" (change)="onLangChange($event)">
+        <option value="en">English</option>
+        <option value="nl">Nederlands</option>
+      </select>
+      <select class="border rounded px-2 py-1 dark:bg-gray-700 dark:text-white" [value]="theme" (change)="onThemeChange($event)">
+        <option value="light">{{ languageService.t('light') }}</option>
+        <option value="dark">{{ languageService.t('dark') }}</option>
+      </select>
+      <button (click)="logout()" class="bg-red-500 hover:bg-red-600 text-white font-semibold px-4 py-1 rounded">{{ languageService.t('logout') }}</button>
+    </div>
+    <h2 class="text-3xl font-bold mb-6 text-center text-blue-700 dark:text-white">{{ languageService.t('dashboard') }}</h2>
+    <p class="text-lg text-gray-700 dark:text-gray-200 text-center">{{ languageService.t('welcome') }}</p>
+    <div class="flex justify-center mb-6">
+      <a (click)="goToTeams()" class="text-blue-600 dark:text-blue-300 hover:underline cursor-pointer font-semibold text-lg">Teams</a>
+    </div>
+    <!-- Example: Use TeamComponent directly and listen for teamsLoaded event -->
+    <!-- <app-team (teamsLoaded)="onTeamsLoaded($event)"></app-team> -->
+    <router-outlet></router-outlet>
+  </div>
+</div>

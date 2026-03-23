@@ -1,0 +1,36 @@
+<div class="user-list-container">
+  <h2>User Management</h2>
+  
+  <div *ngIf="loading" class="loading">Loading users...</div>
+  
+  <div *ngIf="error" class="error">{{ error }}</div>
+  
+  <div *ngIf="!loading && users.length === 0" class="no-users">
+    No users found. Add some users to get started!
+  </div>
+  
+  <table *ngIf="!loading && users.length > 0" class="user-table">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Created At</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{ user.name }}</td>
+        <td>{{ user.email }}</td>
+        <td>{{ user.age || 'N/A' }}</td>
+        <td>{{ user.createdAt | date:'short' }}</td>
+        <td>
+          <button class="btn-delete" (click)="deleteUser(user._id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  
+  <button class="btn-refresh" (click)="loadUsers()">Refresh</button>
+</div>
